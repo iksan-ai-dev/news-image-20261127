@@ -18,7 +18,7 @@ Global News, Reuters, RNZ, UN News, CNBC, CNET).
 ## Run it
 
 ```sh
-python3 gen3.py entry.png                               # redraw the page
+python3 gen4.py entry.png                               # redraw the page
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts     # write out/entry.png
 ```
 
