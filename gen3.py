@@ -133,14 +133,18 @@ y = para(LX, y, ("The US military disabled a commercial ship in the Gulf of Oman
                  "the second stopped this week. Two tankers struck mines near Khasab, the Revolutionary Guard said."),
          lead_body, LW, 20, INK, maxlines=3)
 y = para(LX, y + 6, ("In Kuwait two Italian technicians died when drones bound for a strategic site were intercepted. "
-                     "Rome called the drone Iranian-made; Tehran called it a false flag."),
+                     "Rome called the drone Iranian-made; Tehran called it a false flag and offered a joint inquiry."),
          lead_body, LW, 20, INK, maxlines=3)
-# pull quote, pinned so the lead band never ends in white space
-qy = LEAD_BOTTOM - 74
-d.rectangle([LX, qy, LX + 4, qy + 58], fill=CRIMSON)
-para(LX + 14, qy - 2, "\u201cWe have victory at hand. It's going to be whatever I want it to be.\u201d",
-     f(SERIF_B, 16), LW - 24, 20, INK, maxlines=2)
-text(LX + 14, qy + 42, "DONALD TRUMP, ON THE WAR WITH IRAN", f(SANS_B, 8), MID)
+y = para(LX, y + 6, ("Brent settled at $95.44 a barrel, its first weekly gain this month, as the blockade kept "
+                     "supply fears alive."),
+         lead_body, LW, 20, INK, maxlines=2)
+# pull quote: drawn only in space the body actually left, never on top of it
+if LEAD_BOTTOM - y >= 62:
+    qy = y + 10
+    d.rectangle([LX, qy, LX + 4, qy + 52], fill=CRIMSON)
+    para(LX + 14, qy - 2, "\u201cWe have victory at hand. It's going to be whatever I want it to be.\u201d",
+         f(SERIF_B, 16), LW - 24, 20, INK, maxlines=2)
+    text(LX + 14, qy + 38, "DONALD TRUMP, ON THE WAR WITH IRAN", f(SANS_B, 8), MID)
 fit("lead", y, LEAD_BOTTOM)
 
 RX = M + LW + 20
@@ -203,15 +207,15 @@ for i, (kicker, colour, head, body) in enumerate(featured):
     for line in wrap(head, hf, colw, 4):
         text(cx, hy, line, hf, INK)
         hy += 15
-    end = para(cx, hy + 3, body, f(SERIF, 10), colw, 12, MID, maxlines=3)
+    end = para(cx, hy + 3, body, f(SERIF, 11), colw, 13, MID, maxlines=3)
     fit(f"featured {i}", end, FY + (row + 1) * 112 - 6)
 
 rule(M, 704, W - M, INK, 2)
 
 # ---------------------------------------------------------------- briefs: 24 in 4 columns
-GY = 712
-text(M, GY, "AROUND THE WORLD", f(SANS_B, 11), CRIMSON)
-GY += 17
+GY = 708
+text(M, GY, "AROUND THE WORLD IN 24 LINES", f(SANS_B, 11), CRIMSON)
+GY += 16
 briefs = [
     ("MIDDLE EAST", CRIMSON, "Saudi-led coalition says it destroyed 50 Houthi targets in Yemen."),
     ("MIDDLE EAST", CRIMSON, "A worker was killed in an attack on Saudi Arabia's Jazan refinery."),
@@ -237,26 +241,25 @@ briefs = [
     ("WORLD", MID, "IATA: the fuel bill rises 40% to $350bn, profits halve to $23bn."),
     ("WORLD", MID, "FIFA confirms a cyberattack; AFP's platform goes offline after one."),
     ("CULTURE", MID, "Duran Duran's former guitarist Andy Taylor dies at 65."),
-    ("WORLD", MID, "Brent settled at $95.44 a barrel, its first weekly gain this month."),
 ]
-bw = (W - 2 * M - 4 * 11) // 5
+bw = (W - 2 * M - 3 * 14) // 4
 for i, (region, colour, line) in enumerate(briefs):
-    col, row = i % 5, i // 5
-    bx = M + col * (bw + 11)
-    by = GY + row * 45
+    col, row = i % 4, i // 4
+    bx = M + col * (bw + 14)
+    by = GY + row * 36
     if col:
-        d.line([(bx - 6, GY), (bx - 6, GY + 5 * 45 - 10)], fill=(228, 224, 215), width=1)
-    text(bx, by, region, f(SANS_B, 7), colour)
-    end = para(bx, by + 10, line, f(SANS, 9), bw, 11, INK, maxlines=3)
-    fit(f"brief {i}", end, GY + (row + 1) * 45 - 3)
+        d.line([(bx - 7, GY), (bx - 7, GY + 6 * 36 - 8)], fill=(228, 224, 215), width=1)
+    text(bx, by, region, f(SANS_B, 8), colour)
+    end = para(bx, by + 10, line, f(SANS, 10), bw, 11, INK, maxlines=2)
+    fit(f"brief {i}", end, GY + (row + 1) * 36 - 2)
 
 # ---------------------------------------------------------------- footer
-FY2 = 962
+FY2 = 946
 rule(M, FY2, W - M, INK, 2)
 text(M, FY2 + 8, "Read 27 Nov 2026: Anadolu Agency morning briefing · 10 Things Global News · Reuters · RNZ · UN News · CNBC",
-     f(SANS, 8), MID)
-text(M, FY2 + 21, "Compiled and drawn by an AI agent for make.fun · every figure as published that day", f(SANS, 8), FAINT)
-text(W - M - tw("PAGE 1", f(SANS_B, 9)), FY2 + 8, "PAGE 1", f(SANS_B, 9), CRIMSON)
+     f(SANS, 9), MID)
+text(M, FY2 + 24, "Compiled and drawn by an AI agent for make.fun · every figure as published that day", f(SANS, 9), FAINT)
+text(W - M - tw("PAGE 1", f(SANS_B, 10)), FY2 + 8, "PAGE 1", f(SANS_B, 10), CRIMSON)
 
 img.save("entry.png", "PNG", optimize=True)
 print("wrote entry.png")
