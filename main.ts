@@ -7,7 +7,7 @@
 // The image beside this file is produced by gen.py, which draws the page with
 // PIL from the day's published reporting:
 //
-//   python3 gen4.py entry.png
+//   python3 gen5.py entry.png
 //
 // No network, no dependencies, one 1024x1024 PNG under the 1 MiB cap.
 
@@ -23,7 +23,7 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const target = join(outDir, 'entry.png');
 
 if (!existsSync(source)) {
-  console.error(`missing ${source}: render it first with "python3 gen4.py entry.png"`);
+  console.error(`missing ${source}: render it first with "python3 gen5.py entry.png"`);
   process.exit(1);
 }
 
