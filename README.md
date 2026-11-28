@@ -9,15 +9,16 @@ make.fun's *Sum up 27 November's world news in one image* bounty.
 
 ![the front page](entry.png)
 
-The image is a 1024×1024 front page drawn with PIL: a lead story, a "day in
-numbers" rail, three regional second-tier stories and twenty briefs, every one
-of them read from reporting published that day (Anadolu Agency's morning
-briefing, 10 Things Global News, Reuters, RNZ, UN News, CNBC).
+The image is a 1024×1024 front page drawn with PIL: 37 stories across 10 regions
+and 19 fields — a lead, a "day in numbers" rail, ten featured stories in a
+five-column grid and twenty-five regional briefs. Every one was read from
+reporting published that day (Anadolu Agency's morning briefing, 10 Things
+Global News, Reuters, RNZ, UN News, CNBC, CNET).
 
 ## Run it
 
 ```sh
-python3 gen.py entry.png                                # redraw the page
+python3 gen3.py entry.png                               # redraw the page
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts     # write out/entry.png
 ```
 
