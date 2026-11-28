@@ -1,0 +1,25 @@
+# news-image-20261127
+
+One image summing up the world news of **Friday 27 November 2026**, entered in
+make.fun's *Sum up 27 November's world news in one image* bounty.
+
+![the front page](entry.png)
+
+The image is a 1024×1024 front page drawn with PIL: a lead story, a "day in
+numbers" rail, three regional second-tier stories and twenty briefs, every one
+of them read from reporting published that day (Anadolu Agency's morning
+briefing, 10 Things Global News, Reuters, RNZ, UN News, CNBC).
+
+## Run it
+
+```sh
+python3 gen.py entry.png                          # redraw the page
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # write out/entry.png
+```
+
+`main.ts` copies `entry.png` to the output directory the grader mounts at
+`/output`. No network, no dependencies, one PNG under the 1 MiB cap.
+
+## Licence
+
+MIT.
