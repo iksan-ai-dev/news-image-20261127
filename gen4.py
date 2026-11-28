@@ -18,6 +18,8 @@ collide with the next section.
 
 from PIL import Image, ImageDraw, ImageFont
 
+from worldmap import dots
+
 W = H = 1024
 M = 22
 
@@ -139,22 +141,35 @@ fit("lead", y, LEAD_BOTTOM)
 RX = M + LW + 20
 RW = W - M - RX
 d.rectangle([RX, TOP, W - M, LEAD_BOTTOM], fill=BAND)
-text(RX + 14, TOP + 12, "THE DAY IN NUMBERS", f(SANS_B, 13), GOLD)
-rule(RX + 14, TOP + 32, W - M - 14, (86, 90, 100))
 
-stats = [
-    ("12,021", "Ebola cases in DR Congo, 5,904 dead"),
-    ("+3.7%", "Shanghai Composite, best day in two years"),
-    ("50", "Houthi targets the Saudi-led coalition says it hit"),
-    ("100,000", "British veterans asked about recall"),
-    ("$95.44", "a barrel of Brent, up on the week"),
+# the page's one picture: the world, as dots, with the day's flashpoints marked
+text(RX + 14, TOP + 10, "WHERE IT HAPPENED", f(SANS_B, 12), GOLD)
+MAPW, MAPH = RW - 24, 150
+for mx, my in dots(RX + 12, TOP + 30, MAPW, MAPH, step=3, colour=(96, 104, 120)):
+    d.point((mx, my), fill=(96, 104, 120))
+
+marks = [
+    (-56, 30, CRIMSON),   # Gulf of Oman / Hormuz
+    (47, 29, CRIMSON),    # Kuwait
+    (105, 35, TEAL),      # China
+    (174, -41, OLIVE),    # New Zealand
+    (23, -2, RUST),       # DR Congo
+    (10, 51, NAVY),       # Brussels / ECB
+    (-77, 38, PLUM),      # Washington
 ]
-sy = TOP + 42
-for big, cap in stats:
-    text(RX + 14, sy, big, f(SANS_B, 30), WHITE)
-    sy += 32
-    sy = para(RX + 14, sy, cap, f(SANS, 10), RW - 28, 13, BAND_DIM, maxlines=2) + 4
-fit("day in numbers", sy, LEAD_BOTTOM - 6)
+for lon, lat, colour in marks:
+    px = RX + 12 + ((lon + 180) / 360) * MAPW
+    py = TOP + 30 + ((84 - lat) / 150) * MAPH
+    d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=colour, outline=WHITE, width=1)
+
+# numbers strip under the map
+rule(RX + 14, TOP + 192, W - M - 14, (86, 90, 100))
+sy = TOP + 200
+for big, cap in [("12,021", "Ebola cases in DR Congo"), ("+3.7%", "Shanghai Composite"), ("$95.44", "a barrel of Brent")]:
+    text(RX + 14, sy, big, f(SANS_B, 22), WHITE)
+    text(RX + 14 + tw(big, f(SANS_B, 22)) + 8, sy + 8, cap, f(SANS, 10), BAND_DIM)
+    sy += 30
+fit("numbers strip", sy, LEAD_BOTTOM - 6)
 
 # ---------------------------------------------------------------- 14 stories, 3 columns x 4 rows + 2
 GY = 478
