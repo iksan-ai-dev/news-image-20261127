@@ -206,11 +206,11 @@ for big, cap in [("12,021", "Ebola cases in DR Congo"), ("+3.7%", "Shanghai Comp
 fit("numbers strip", sy, LEAD_BOTTOM - 6)
 
 # ---------------------------------------------------------------- eight story cards
-GY = 468
-text(M, GY, "THE DAY IN EIGHT STORIES", f(SANS_B, 12), CRIMSON)
+GY = 470
+text(M, GY, "THE DAY IN SIX STORIES", f(SANS_B, 12), CRIMSON)
 GY += 22
 colw = (W - 2 * M - 24) // 2
-rowh = 118
+rowh = 162
 cards = [
     ("flag", NAVY, "EUROPE", "Trump told Putin to pull back across Europe",
      "Russian missiles crossed into Polish airspace."),
@@ -224,32 +224,28 @@ cards = [
      "He succeeds Christine Lagarde."),
     ("bolt", PLUM, "AMERICAS", "800,000 lose power in a Thanksgiving storm",
      "New York declared a state of emergency."),
-    ("scale", TEAL, "TRADE", "14 economies reject Washington's tariff case",
-     "China, Japan and the EU dispute the finding."),
-    ("ship", OLIVE, "ASIA-PACIFIC", "New Zealand's coalition falls a seat short",
-     "Neither bloc holds a majority in parliament."),
 ]
 for i, (kind, colour, kicker, head, body) in enumerate(cards):
     col, row = i % 2, i // 2
     bx = M + col * (colw + 24)
     by = GY + row * rowh
     if col:
-        d.line([(bx - 12, GY - 6), (bx - 12, GY + 4 * rowh - 10)], fill=(226, 222, 213), width=1)
+        d.line([(bx - 12, GY - 6), (bx - 12, GY + 3 * rowh - 14)], fill=(226, 222, 213), width=1)
     # glyph tile
-    d.rectangle([bx, by, bx + 62, by + 62], fill=(238, 234, 224))
-    glyph(kind, bx + 9, by + 9, 44, colour)
-    tx = bx + 74
+    d.rectangle([bx, by, bx + 78, by + 78], fill=(238, 234, 224))
+    glyph(kind, bx + 12, by + 12, 54, colour)
+    tx = bx + 92
     text(tx, by, kicker, f(SANS_B, 10), colour)
     hy = by + 15
-    hf = f(SERIF_B, 19)
-    for line in wrap(head, hf, colw - 74, 3):
+    hf = f(SERIF_B, 23)
+    for line in wrap(head, hf, colw - 92, 3):
         text(tx, hy, line, hf, INK)
-        hy += 22
-    end = para(tx, hy + 4, body, f(SERIF, 13), colw - 74, 16, MID, maxlines=2)
-    fit(f"card {i}", max(end, by + 62), GY + (row + 1) * rowh - 6)
+        hy += 26
+    end = para(tx, hy + 6, body, f(SERIF, 15), colw - 92, 19, MID, maxlines=2)
+    fit(f"card {i}", max(end, by + 78), GY + (row + 1) * rowh - 8)
 
 # ---------------------------------------------------------------- footer
-FY = 956
+FY = 942
 rule(M, FY, W - M, INK, 2)
 text(M, FY + 8, "Read 27 Nov 2026: Anadolu Agency morning briefing · 10 Things Global News · Reuters · RNZ · UN News · CNBC",
      f(SANS, 9), MID)
